@@ -10,7 +10,7 @@ description: >-
 
 # C Style, Naming, Documentation, and Defensive Idioms
 
-Practical everyday C engineering conventions synthesized from the **CMU ECE / NetBSD C Coding Standard** and **NASA SEL-94-003**, updated with modern C11/C17 norms where 1990s habits became obsolete.
+Practical everyday C engineering conventions synthesized from the **CMU ECE / NetBSD C Coding Standard** and **NASA SEL-94-003**, updated with modern C11/C17 norms where 1990s habits became obsolete. *(When working on official GNU packages or GNU-formatted repositories using 2-space indented braces and `func (args)` spacing, activate `c-gnu-coding-standards` instead.)*
 
 ## High-Impact Style Rules
 

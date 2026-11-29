@@ -1,6 +1,6 @@
 # c-skills
 
-A modular library of **11 C programming skills** (following the Agent Skills `SKILL.md` + `references/` layout) for writing, auditing, debugging, and studying deep C—distilled from foundational C literature and engineering standards, updated with modern C11/C17/C23 safety practices.
+A modular library of **12 C programming skills** (following the Agent Skills `SKILL.md` + `references/` layout) for writing, auditing, debugging, and studying deep C—distilled from foundational C literature and engineering standards, updated with modern C11/C17/C23 safety practices.
 
 ## Skill Catalog
 
@@ -15,6 +15,7 @@ A modular library of **11 C programming skills** (following the Agent Skills `SK
 | [`c-modern-features-and-debugging`](./skills/c-modern-features-and-debugging/SKILL.md) | Modern C99/C11/C23 idioms (`restrict`, designated initializers, compound literals, `static inline`, `<inttypes.h>`, `_Static_assert`, `_Generic`, `<stdatomic.h>`) + GCC/Clang pipeline and GDB/LLDB watchpoints & crash debugging | *C in a Nutshell* (Prinz & Crawford) |
 | [`c-posix-processes-and-ipc`](./skills/c-posix-processes-and-ipc/SKILL.md) | `fork`/`execvp`/`waitpid`, zombie reaping, `pipe`/`dup2` redirection, async-signal-safe `sigaction`, `getaddrinfo` TCP sockets, POSIX `shm_open`/`mmap`, and `pthreads` mutex/condvar synchronization | *UNIX System Calls and Subroutines using C* (A. D. Marshall), POSIX.1-2008 |
 | [`c-style-and-idioms`](./skills/c-style-and-idioms/SKILL.md) | Naming (units, verbs/nouns, prefixes/suffixes, no shadowing), formatting, Doxygen & decision/gotcha docs, `const`-correctness, `#if` vs `#ifdef`, error checking, floating-point rules, and C/C++ `extern "C"` interop | CMU ECE / NetBSD `style(9)`, NASA SEL-94-003 |
+| [`c-gnu-coding-standards`](./skills/c-gnu-coding-standards/SKILL.md) | GNU C formatting (2-space indented braces, col-1 defuns, `func (args)`), zero-arbitrary-limits robustness, NUL/UTF-8 safety, `mmap` fallback, `getopt_long` (`--help`/`--version`), GNU error format, `gettext` i18n, and `DESTDIR` GNU `Makefile` conventions | *GNU Coding Standards* (2026) |
 | [`c-project-architecture`](./skills/c-project-architecture/SKILL.md) | Encapsulation, opaque typed handles + magic-cookie UAF checks, file/function schemas, layering, portability vs. performance isolation, and dependency-tracking `Makefile` blueprints | NASA SEL-94-003, CMU Layering, *Writing Bug-Free C Code* (Jongerius) |
 | [`c-code-review`](./skills/c-code-review/SKILL.md) | Severity-tiered C code review workflow, compiler/sanitizer commands (ASan, UBSan, TSan), and 5-category anti-pattern checklist | Synthesized across all sources |
 
@@ -31,6 +32,5 @@ skills/<skill-name>/
 ## Planned Expansions
 
 Drop additional reference PDFs/docs into local `refs/` (gitignored) to expand this library with:
-- GNU Coding Standards & Autotools/CMake/Meson workflows
 - Embedded C, MMIO/volatile registers & Raspberry Pi / bare-metal programming
 - Numerical & scientific C or data compression
