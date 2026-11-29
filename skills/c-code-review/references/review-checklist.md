@@ -113,3 +113,6 @@ Use this table during PR reviews or self-audits before merging C changes.
 | GSL default `abort()` handler | Leaving GSL default error handler active in production | Call `gsl_set_error_handler_off()` at startup and check `status != GSL_SUCCESS` |
 | Catastrophic cancellation | Naive `(-b + sqrt(disc)) / (2*a)` or $\sum x^2 - \frac{1}{n}(\sum x)^2$ | Sign-matched quadratic formula, Welford variance, `log1p`/`expm1`/`hypot` |
 | `-ffast-math` silent corruption | Compiling Kahan sum or `isnan()`/`isfinite()` with `-ffast-math` | Use `-O2`/`-O3` without `-ffast-math` on IEEE-754-sensitive modules |
+| Unaligned SIMD `mat4` heap alloc | `mat4 *m = malloc(n * sizeof(mat4));` (crashes under 32B AVX / 8B 32-bit!) | Use `aligned_alloc(alignof(mat4), ...)` or global `-DCGLM_ALL_UNALIGNED` |
+| `cglm` `vec3` -> `vec4` overrun | Passing `vec3` (12B) to `glm_vec4_*` (writes 16B on stack!) | Match `glm_vec3_*` prefix or use type-safe `<cglm/struct.h>` (`vec3s`) |
+| `cglm` quat / clipspace mix-up | Treating `versor` as `[w,x,y,z]` or using OpenGL `[-1,1]` Z on Vulkan/Metal | `cglm` `versor` is `[x,y,z,w]`; use `-DCGLM_FORCE_DEPTH_ZERO_TO_ONE` for `[0,1]` Z |

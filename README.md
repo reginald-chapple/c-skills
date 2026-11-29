@@ -1,6 +1,6 @@
 # c-skills
 
-A modular library of **17 C programming skills** (following the Agent Skills `SKILL.md` + `references/` layout) for writing, auditing, debugging, securing, and studying deep C—distilled from foundational C literature and engineering standards, updated with modern C11/C17/C23 safety practices.
+A modular library of **18 C programming skills** (following the Agent Skills `SKILL.md` + `references/` layout) for writing, auditing, debugging, securing, and studying deep C—distilled from foundational C literature and engineering standards, updated with modern C11/C17/C23 safety practices.
 
 ## Skill Catalog
 
@@ -17,6 +17,7 @@ A modular library of **17 C programming skills** (following the Agent Skills `SK
 | [`c-http-and-websocket-servers`](./skills/c-http-and-websocket-servers/SKILL.md) | Zero-allocation HTTP/1.1 parsing, request-smuggling & optimistic `Upgrade`/`CONNECT` defenses, non-blocking `poll`/`kqueue`/`epoll` event loops, partial-send buffering, and WebSocket handshakes & binary frame codecs | RFC 9110, RFC 9112, RFC 9931 (2026), RFC 6455/7936/8307/8441, *Beej's Guide* |
 | [`c-linear-algebra-blas-lapack`](./skills/c-linear-algebra-blas-lapack/SKILL.md) | Contiguous 1D row/col-major strides (`lda`), submatrix slicing, CBLAS (`dgemm`), LAPACKE factorizations (Cholesky, LU, QR, Eigen, SVD condition numbers & regularization), `_work` zero-alloc queries, and OpenBLAS/Accelerate | Reference CBLAS & LAPACKE, OpenBLAS, *SML*, Roberts *SVD-First LA*, *LA4CS* |
 | [`c-scientific-computing-gsl`](./skills/c-scientific-computing-gsl/SKILL.md) | IEEE-754 numerical stability (Neumaier compensated sum, cancellation-free quadratics, Welford variance, `logsumexp`) and GNU Scientific Library (`gsl_set_error_handler_off`, zero-copy `gsl_matrix_view`, Brent roots, `QAGS` quadrature, `odeiv2`, RNGs) | *GNU Scientific Library* (v2.7), *Numerical Recipes* stability concepts |
+| [`c-simd-3d-math-cglm`](./skills/c-simd-3d-math-cglm/SKILL.md) | SIMD 2D/3D/4D vector/matrix/quaternion math (`SSE`/`AVX`/`NEON`), 16/32-byte `aligned_alloc`, Array (`glm_*`) vs Struct (`glms_*`) APIs, TRS transform ordering, OpenGL vs Vulkan/Metal `[0,1]` clipspaces, frustum culling, and Apple `<simd/simd.h>` interop | `cglm` official docs & headers |
 | [`c-embedded-and-firmware`](./skills/c-embedded-and-firmware/SKILL.md) | Memory-mapped I/O (`volatile`, W1C registers, barriers), ISR concurrency & lock-free SPSC rings, deterministic static memory (`-Wvla`, Flash `const`), OOP in C (`super` inheritance + ROM vtables), and bare-metal Design by Contract | Quantum Leaps *QL-C:2022* (GFDL-1.3), MISRA-aligned embedded C |
 | [`c-secure-coding-and-hardening`](./skills/c-secure-coding-and-hardening/SKILL.md) | Pre-op overflow checks (`INT30-C`/`INT32-C`), TOCTOU-safe descriptor I/O (`FIO45-C`), dead-store-proof secret zeroization, constant-time comparison, CSPRNGs, and GCC/Clang + ELF/Mach-O hardening flags | *SEI CERT C* (2016), *ANSSI-PA-073* (2022, Open Licence v2.0) |
 | [`c-style-and-idioms`](./skills/c-style-and-idioms/SKILL.md) | Naming (units, verbs/nouns, prefixes/suffixes, no shadowing), formatting, Doxygen & decision/gotcha docs, `const`-correctness, `#if` vs `#ifdef`, error checking, floating-point rules, and C/C++ `extern "C"` interop | CMU ECE / NetBSD `style(9)`, NASA SEL-94-003 |
@@ -38,4 +39,4 @@ skills/<skill-name>/
 
 Drop additional reference PDFs/docs into local `refs/` (gitignored) to expand this library with:
 - Raspberry Pi / SoC datasheets, ARM/RISC-V bare-metal boot & peripheral drivers
-- TLS / mbedTLS / OpenSSL C integration, sparse linear algebra, or 3D SIMD graphics (`cglm`)
+- TLS / mbedTLS / OpenSSL C integration or data-compression algorithms
