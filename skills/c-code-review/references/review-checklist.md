@@ -75,3 +75,41 @@ Use this table during PR reviews or self-audits before merging C changes.
 | Pipe EOF hang | Reader leaves its copy of `pipefd[1]` open after `fork` | Close unused pipe ends in *both* parent and child immediately |
 | Child `exit()` after failed `exec` | `execvp(...); exit(1);` (flushes parent `stdio` twice!) | Flush before `fork()`, and call `_exit(127)` in child |
 | Zombie process leak | Spawning children without `waitpid` or `WNOHANG` loop | Reap in loop `while (waitpid(-1, NULL, WNOHANG) > 0)` |
+
+## 6. Security & Embedded Firmware Checks (Blocker / High)
+
+| Check | Anti-Pattern | Preferred Fix |
+| :--- | :--- | :--- |
+| Post-op signed overflow check | `if (a + b < a)` (UB—deleted by `-O2`!) | Pre-check bounds or use `__builtin_add_overflow` / `__builtin_mul_overflow` |
+| Allocation size wraparound | `malloc(count * elem_sz + hdr)` | Overflow-check `count * elem_sz` and `+ hdr` before `malloc` |
+| Dead-store secret wipe | `memset(key, 0, sizeof(key)); return;` | Use `memset_s`, `explicit_bzero`, or `volatile` byte wipe + memory barrier |
+| Timing leak on secret tags | `memcmp(mac_a, mac_b, 32) == 0` | Constant-time XOR-accumulate comparison (`ct_memeq`) |
+| TOCTOU path race | `stat(path, &st)` followed by `open(path, ...)` | `open(..., O_NOFOLLOW \| O_CLOEXEC)` first, then `fstat(fd, &st)` |
+| Shell command injection | `system(cmd)` or `popen(cmd, "r")` | `fork()` + `execve()` with explicit `argv[]` and sanitized `envp[]` |
+| Stack-clash / firmware VLAs | `uint8_t buf[user_len];` (`-Wvla`) | Bounded static buffer or overflow-checked heap allocation |
+| Hardware W1C register `\|=` | `UART->IRQ_STAT \|= RX_FLAG;` (clears all IRQs!) | Write mask directly (`UART->IRQ_STAT = RX_FLAG;`); never map registers with bit-fields |
+| Side effects in `assert` | `assert(hw_init() == 0);` (vanishes under `NDEBUG`!) | Assign result to variable first or use firmware `FW_ALLEGE(...)` |
+
+## 7. Network, HTTP/1.1 & WebSocket Server Checks (Blocker / High)
+
+| Check | Anti-Pattern | Preferred Fix |
+| :--- | :--- | :--- |
+| HTTP request smuggling (`CL`+`TE`) | Accepting both `Content-Length` & `Transfer-Encoding` | Reject with `400 Bad Request` and close socket (RFC 9112 §6.3) |
+| Header field-name space | Accepting `Transfer-Encoding : chunked` | Reject any whitespace between `field-name` and `:` (`400`) |
+| Rejected `CONNECT` reuse | Keeping HTTP/1.1 socket open after `4xx`/`5xx` to `CONNECT` | **Always close connection** on rejected `CONNECT` (RFC 9931 §8) |
+| HTTP response splitting | Interpolating untrusted `\r` or `\n` into header values | Reject any `\r`, `\n`, or `\0` in outgoing header values |
+| Idle `POLLOUT` busy-spin | Leaving `POLLOUT` armed when write buffer is empty | Arm `POLLOUT` only while `wsent < wlen`; disarm immediately on drain |
+| Pipelined read-buffer wipe | Setting `rlen = 0` after parsing 1 HTTP/WS message | `memmove(rbuf, rbuf + consumed, rlen - consumed)` |
+| Unmasked client WS frame | Accepting client->server WebSocket frame with `MASK == 0` | Reject immediately with `1002 Protocol Error` (RFC 6455 §5.1) |
+
+## 8. Numerical, BLAS/LAPACK & Scientific C Checks (High / Medium)
+
+| Check | Anti-Pattern | Preferred Fix |
+| :--- | :--- | :--- |
+| Explicit matrix inverse | Computing $A^{-1}$ (`dgetri`) to evaluate $A^{-1}b$ | Factor & solve $Ax = b$ (`dgesv`, `dpotrs`, `dgels`, or SVD `dgesdd`) |
+| Wrong BLAS leading dim (`lda`) | Passing submatrix `cols` instead of parent stride (`lda < n` in row-major) | Row-major: `lda = parent_cols >= cols`; Col-major: `lda = parent_rows >= rows` |
+| Uninitialized `C` with `beta != 0` | `double *C = malloc(...); cblas_dgemm(..., beta=1.0, C, ...)` | Zero-init `C` (`calloc`) or pass `beta = 0.0` on first write |
+| OpenBLAS $N^2$ thread storm | Calling multithreaded OpenBLAS inside `pthreads`/OpenMP workers | Call `openblas_set_num_threads(1)` or set `OPENBLAS_NUM_THREADS=1` |
+| GSL default `abort()` handler | Leaving GSL default error handler active in production | Call `gsl_set_error_handler_off()` at startup and check `status != GSL_SUCCESS` |
+| Catastrophic cancellation | Naive `(-b + sqrt(disc)) / (2*a)` or $\sum x^2 - \frac{1}{n}(\sum x)^2$ | Sign-matched quadratic formula, Welford variance, `log1p`/`expm1`/`hypot` |
+| `-ffast-math` silent corruption | Compiling Kahan sum or `isnan()`/`isfinite()` with `-ffast-math` | Use `-O2`/`-O3` without `-ffast-math` on IEEE-754-sensitive modules |
