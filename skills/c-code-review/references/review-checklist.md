@@ -75,6 +75,10 @@ Use this table during PR reviews or self-audits before merging C changes.
 | Pipe EOF hang | Reader leaves its copy of `pipefd[1]` open after `fork` | Close unused pipe ends in *both* parent and child immediately |
 | Child `exit()` after failed `exec` | `execvp(...); exit(1);` (flushes parent `stdio` twice!) | Flush before `fork()`, and call `_exit(127)` in child |
 | Zombie process leak | Spawning children without `waitpid` or `WNOHANG` loop | Reap in loop `while (waitpid(-1, NULL, WNOHANG) > 0)` |
+| C23 `realloc(p, 0)` UB | Calling `realloc(p, 0)` as shorthand for `free(p)` | Undefined behavior in C23—guard `if (new_sz == 0)` explicitly before `realloc` |
+| Unguarded C23 `libc` features | Unconditional `#include <stdbit.h>` / `<uchar.h>` or `printf("%b", x)` | Guard `<stdbit.h>` via `__has_include` + `__builtin_*` shim; never rely on `%b` on macOS/BSD (`libc` prints `"b"`!) |
+| C23 `[[nodiscard]]` / `#ifdef` misuse | `struct S { [[nodiscard]] int x; };` or `#ifdef __STDC_VERSION__ >= 202311L` | Put `[[nodiscard]]` on `struct`/`enum`/functions; write `#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L` |
+| Arena scratch aliasing | Passing the same `Arena` as both `Arena *out` and by-value `Arena scratch` | Back persistent output (`epoch`) and by-value `scratch` with distinct memory regions |
 
 ## 6. Security & Embedded Firmware Checks (Blocker / High)
 

@@ -14,6 +14,8 @@ description: >-
 
 Modern ISO C idioms and compiler/debugger workflows distilled from Prinz & Crawford's *C in a Nutshell* (O'Reilly), updated through C11/C17/C23.
 
+> **Scope Distinction:** Use **`c-modern-features-and-debugging`** for C99/C11 upgrades beyond C89 (`restrict`, compound literals, `_Generic`, `<inttypes.h>`, `<fenv.h>`) and GDB/LLDB crash debugging. Use **`c-iso-c23`** for full `ISO/IEC 9899:2024` (`-std=c23`) features (`constexpr`, `nullptr`, `enum : T`, `_BitInt(N)`, `typeof_unqual`, `#embed`, `<stdckdint.h>`, `<stdbit.h>`, and C23 arena/vtable/lock-free patterns).
+
 ## Essential Modern C Features Beyond K&R C89
 
 ### 1. Designated Initializers & Compound Literals (C99 — *Nutshell* Ch. 3, 8, 10)
